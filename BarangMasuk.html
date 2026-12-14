@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<title>Barang Masuk | BPS</title>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="logo">
+        <span>◈</span> BPS
+        <small>Badan Pusat Statistik</small>
+    </div>
+
+    <nav class="menu">
+        <a href="#">🏠 Dashboard</a>
+        <a href="#" class="active">📦 Barang Masuk</a>
+        <a href="#">📄 Dokumen</a>
+        <a href="#">📊 Laporan</a>
+    </nav>
+
+    <div class="logout">
+        ↪ Keluar
+    </div>
+
+</aside>
+
+<!-- KONTEN UTAMA -->
+<main class="main">
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <input type="text"
+        class="search-header"
+        placeholder="🔍 Cari...">
+
+        <div class="admin">
+            👤 Admin ⌄
+        </div>
+
+    </header>
+
+    <!-- JUDUL -->
+    <section class="title">
+
+        <div>
+            <h1>Barang Masuk</h1>
+            <p>Kelola data barang masuk</p>
+        </div>
+
+        <button class="btn" onclick="bukaForm()">
+            + Tambah Barang
+        </button>
+
+    </section>
+
+    <!-- TABEL BARANG -->
+    <section class="table-box">
+
+        <div class="filter">
+
+            <input type="text"
+            id="cariBarang"
+            placeholder="🔍 Cari nama barang..."
+            oninput="filterData()">
+
+            <select id="filterKondisi"
+            onchange="filterData()">
+
+                <option value="">Semua Kondisi</option>
+                <option value="Baik">Baik</option>
+                <option value="Rusak">Rusak</option>
+
+            </select>
+
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Barang</th>
+                        <th>Nomor Dokumen</th>
+                        <th>Tanggal Masuk</th>
+                        <th>Jumlah</th>
+                        <th>Kondisi</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabelBarang"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- MODAL FORM -->
+<div class="modal" id="modal">
+
+    <div class="modal-content">
+
+        <h2 id="judulForm">Tambah Barang</h2>
+
+        <form id="formBarang">
+
+            <div class="form-group">
+                <label>Nama Barang</label>
+                <input type="text" id="nama"
+                placeholder="Masukkan nama barang" required>
+            </div>
+
+            <div class="form-group">
+                <label>Nomor Dokumen</label>
+                <input type="text" id="nomor"
+                placeholder="Masukkan nomor dokumen" required>
+            </div>
+
+            <div class="form-group">
+                <label>Tanggal Masuk</label>
+                <input type="date" id="tanggal" required>
+            </div>
+
+            <div class="form-group">
+                <label>Jumlah Barang</label>
+                <input type="number" id="jumlah"
+                min="1" placeholder="Masukkan jumlah" required>
+            </div>
+
+            <div class="form-group">
+                <label>Kondisi Barang</label>
+                <select id="kondisi" required>
+                    <option value="">Pilih kondisi</option>
+                    <option value="Baik">Baik</option>
+                    <option value="Rusak">Rusak</option>
+                </select>
+            </div>
+
+            <div class="form-buttons">
+
+                <button type="button"
+                class="btn btn-batal"
+                onclick="tutupForm()">
+                    Batal
+                </button>
+
+                <button type="submit" class="btn">
+                    Simpan
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+// DATA BARANG
+let barang = [
+    {
+        nama: "Komputer",
+        nomor: "BPS-001",
+        tanggal: "2026-12-01",
+        jumlah: 10,
+        kondisi: "Baik"
+    },
+    {
+        nama: "Printer",
+        nomor: "BPS-002",
+        tanggal: "2026-12-02",
+        jumlah: 5,
+        kondisi: "Rusak"
+    },
+    {
+        nama: "Meja Kerja",
+        nomor: "BPS-003",
+        tanggal: "2026-12-03",
+        jumlah: 8,
+        kondisi: "Baik"
+    }
+];
+
+let indexEdit = -1;
+
+// MENAMPILKAN DATA
+function tampilData(data = barang) {
+
+    let tabel = document.getElementById("tabelBarang");
+    tabel.innerHTML = "";
+
+    data.forEach((item) => {
+
+        let index = barang.indexOf(item);
+
+        tabel.innerHTML += `
+        <tr>
+            <td>${index + 1}</td>
+            <td>${item.nama}</td>
+            <td>${item.nomor}</td>
+            <td>${formatTanggal(item.tanggal)}</td>
+            <td>${item.jumlah}</td>
+            <td>
+                <span class="status ${item.kondisi === 'Baik' ? 'baik' : 'rusak'}">
+                    ${item.kondisi}
+                </span>
+            </td>
+            <td class="aksi">
+                <button onclick="editBarang(${index})">✏️</button>
+                <button onclick="hapusBarang(${index})">🗑️</button>
+            </td>
+        </tr>`;
+    });
+
+    if(data.length === 0) {
+        tabel.innerHTML = `
+        <tr>
+            <td colspan="7" style="text-align:center;">
+                Data tidak ditemukan
+            </td>
+        </tr>`;
+    }
+}
+
+// FORMAT TANGGAL
+function formatTanggal(tanggal) {
+    let [tahun, bulan, hari] = tanggal.split("-");
+    return `${hari}/${bulan}/${tahun}`;
+}
+
+// BUKA FORM
+function bukaForm() {
+    indexEdit = -1;
+    document.getElementById("formBarang").reset();
+    document.getElementById("judulForm").innerText = "Tambah Barang";
+    document.getElementById("modal").style.display = "flex";
+}
+
+// TUTUP FORM
+function tutupForm() {
+    document.getElementById("modal").style.display = "none";
+}
+
+// SIMPAN DATA
+document.getElementById("formBarang").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let dataBaru = {
+        nama: document.getElementById("nama").value.trim(),
+        nomor: document.getElementById("nomor").value.trim(),
+        tanggal: document.getElementById("tanggal").value,
+        jumlah: Number(document.getElementById("jumlah").value),
+        kondisi: document.getElementById("kondisi").value
+    };
+
+    if(indexEdit === -1) {
+        barang.push(dataBaru);
+    } else {
+        barang[indexEdit] = dataBaru;
+    }
+
+    filterData();
+    tutupForm();
+
+});
+
+// EDIT DATA
+function editBarang(index) {
+
+    indexEdit = index;
+
+    let item = barang[index];
+
+    document.getElementById("nama").value = item.nama;
+    document.getElementById("nomor").value = item.nomor;
+    document.getElementById("tanggal").value = item.tanggal;
+    document.getElementById("jumlah").value = item.jumlah;
+    document.getElementById("kondisi").value = item.kondisi;
+
+    document.getElementById("judulForm").innerText = "Edit Barang";
+    document.getElementById("modal").style.display = "flex";
+}
+
+// HAPUS DATA
+function hapusBarang(index) {
+
+    if(confirm("Apakah kamu yakin ingin menghapus barang ini?")) {
+        barang.splice(index, 1);
+        filterData();
+    }
+
+}
+
+// PENCARIAN DAN FILTER
+function filterData() {
+
+    let keyword = document.getElementById("cariBarang").value.toLowerCase();
+    let kondisi = document.getElementById("filterKondisi").value;
+
+    let hasil = barang.filter(item => {
+
+        let namaCocok = item.nama.toLowerCase().includes(keyword);
+        let kondisiCocok = kondisi === "" || item.kondisi === kondisi;
+
+        return namaCocok && kondisiCocok;
+
+    });
+
+    tampilData(hasil);
+}
+
+// TAMPILKAN DATA AWAL
+tampilData();
+
+</script>
+
+</body>
+</html>

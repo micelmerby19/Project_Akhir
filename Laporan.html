@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan - BPS</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="logo">
+        <span>◈</span> BPS
+        <small>Badan Pusat Statistik</small>
+    </div>
+
+    <nav class="menu">
+        <a href="index.html">🏠 Dashboard</a>
+        <a href="barang-masuk.html">📦 Barang Masuk</a>
+        <a href="dokumen.html">📄 Dokumen</a>
+        <a href="laporan.html" class="active">📊 Laporan</a>
+    </nav>
+
+    <div class="logout">
+        ↪ Keluar
+    </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <input type="text"
+        class="search"
+        placeholder="🔍 Cari..."
+        id="globalSearch">
+
+        <div class="admin">
+            👤 Admin ⌄
+        </div>
+
+    </header>
+
+    <!-- TITLE -->
+    <section class="title">
+        <h1>Laporan Barang</h1>
+        <p>Rekapitulasi data barang masuk dan kondisi barang</p>
+    </section>
+
+    <!-- KARTU STATISTIK -->
+    <section class="cards">
+
+        <div class="card">
+            <div class="card-icon">📦</div>
+            <h2 id="totalBarang">23</h2>
+            <p>Total Barang</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">✅</div>
+            <h2 class="green" id="barangBaik">18</h2>
+            <p>Barang Baik</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⚠️</div>
+            <h2 class="orange" id="barangRusak">5</h2>
+            <p>Barang Rusak</p>
+        </div>
+
+    </section>
+
+    <!-- TABEL LAPORAN -->
+    <section class="report-box">
+
+        <div class="report-header">
+            <h3>Data Laporan Barang Masuk</h3>
+
+            <div>
+                <button class="btn btn-green"
+                onclick="downloadCSV()">
+                    ⬇ Download
+                </button>
+
+                <button class="btn"
+                onclick="window.print()">
+                    🖨 Cetak
+                </button>
+            </div>
+        </div>
+
+        <!-- FILTER -->
+        <div class="filters">
+
+            <input type="date" id="tanggalAwal">
+
+            <input type="date" id="tanggalAkhir">
+
+            <select id="filterKondisi">
+                <option value="">Semua Kondisi</option>
+                <option value="Baik">Baik</option>
+                <option value="Rusak">Rusak</option>
+            </select>
+
+            <button class="btn" onclick="filterLaporan()">
+                Terapkan
+            </button>
+
+            <button class="btn"
+            style="background:#64748b"
+            onclick="resetFilter()">
+                Reset
+            </button>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Barang</th>
+                        <th>Nomor Dokumen</th>
+                        <th>Tanggal Masuk</th>
+                        <th>Jumlah</th>
+                        <th>Kondisi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabelLaporan">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <div class="footer">
+        © 2026 Badan Pusat Statistik | Sistem Informasi Barang
+    </div>
+
+</main>
+
+<script>
+
+// DATA CONTOH LAPORAN
+let dataBarang = [
+    {
+        nama: "Komputer",
+        nomor: "BPS-001",
+        tanggal: "2026-12-01",
+        jumlah: 10,
+        kondisi: "Baik"
+    },
+    {
+        nama: "Printer",
+        nomor: "BPS-002",
+        tanggal: "2026-12-02",
+        jumlah: 5,
+        kondisi: "Rusak"
+    },
+    {
+        nama: "Meja Kerja",
+        nomor: "BPS-003",
+        tanggal: "2026-12-03",
+        jumlah: 8,
+        kondisi: "Baik"
+    }
+];
+
+// FORMAT TANGGAL
+function formatTanggal(tanggal) {
+    let [tahun, bulan, hari] = tanggal.split("-");
+    return `${hari}/${bulan}/${tahun}`;
+}
+
+// MENAMPILKAN LAPORAN
+function tampilLaporan(data = dataBarang) {
+
+    let tabel = document.getElementById("tabelLaporan");
+
+    tabel.innerHTML = "";
+
+    data.forEach((item, index) => {
+
+        tabel.innerHTML += `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${item.nama}</td>
+                <td>${item.nomor}</td>
+                <td>${formatTanggal(item.tanggal)}</td>
+                <td>${item.jumlah}</td>
+                <td>
+                    <span class="status ${item.kondisi === 'Baik' ? 'baik' : 'rusak'}">
+                        ${item.kondisi}
+                    </span>
+                </td>
+            </tr>
+        `;
+
+    });
+
+    if(data.length === 0) {
+        tabel.innerHTML = `
+            <tr>
+                <td colspan="6" style="text-align:center;">
+                    Data laporan tidak ditemukan
+                </td>
+            </tr>
+        `;
+    }
+
+    hitungStatistik(data);
+}
+
+// MENGHITUNG STATISTIK
+function hitungStatistik(data) {
+
+    let total = data.reduce((jumlah, item) =>
+        jumlah + Number(item.jumlah), 0);
+
+    let baik = data.filter(item =>
+        item.kondisi === "Baik")
+        .reduce((jumlah, item) => jumlah + Number(item.jumlah), 0);
+
+    let rusak = data.filter(item =>
+        item.kondisi === "Rusak")
+        .reduce((jumlah, item) => jumlah + Number(item.jumlah), 0);
+
+    document.getElementById("totalBarang").innerText = total;
+    document.getElementById("barangBaik").innerText = baik;
+    document.getElementById("barangRusak").innerText = rusak;
+}
+
+// FILTER LAPORAN
+function filterLaporan() {
+
+    let awal = document.getElementById("tanggalAwal").value;
+    let akhir = document.getElementById("tanggalAkhir").value;
+    let kondisi = document.getElementById("filterKondisi").value;
+
+    if(awal && akhir && awal > akhir) {
+        alert("Tanggal awal tidak boleh melebihi tanggal akhir!");
+        return;
+    }
+
+    let hasil = dataBarang.filter(item => {
+
+        let cocokTanggal = (!awal || item.tanggal >= awal) &&
+                           (!akhir || item.tanggal <= akhir);
+
+        let cocokKondisi = !kondisi ||
+                           item.kondisi === kondisi;
+
+        return cocokTanggal && cocokKondisi;
+    });
+
+    tampilLaporan(hasil);
+}
+
+// RESET FILTER
+function resetFilter() {
+
+    document.getElementById("tanggalAwal").value = "";
+    document.getElementById("tanggalAkhir").value = "";
+    document.getElementById("filterKondisi").value = "";
+    document.getElementById("globalSearch").value = "";
+
+    tampilLaporan();
+}
+
+// PENCARIAN HEADER
+document.getElementById("globalSearch").addEventListener("input", function() {
+
+    let keyword = this.value.toLowerCase();
+
+    let hasil = dataBarang.filter(item =>
+        item.nama.toLowerCase().includes(keyword) ||
+        item.nomor.toLowerCase().includes(keyword)
+    );
+
+    tampilLaporan(hasil);
+});
+
+// DOWNLOAD CSV
+function downloadCSV() {
+
+    let baris = [
+        ["No", "Nama Barang", "Nomor Dokumen",
+         "Tanggal Masuk", "Jumlah", "Kondisi"]
+    ];
+
+    document.querySelectorAll("#tabelLaporan tr").forEach(row => {
+
+        let kolom = Array.from(row.querySelectorAll("td"))
+            .map(cell => `"${cell.innerText.replace(/"/g, '""')}"`);
+
+        if(kolom.length > 0) {
+            baris.push(kolom);
+        }
+
+    });
+
+    let csv = "\uFEFF" + baris.map(row =>
+        row.join(",")
+    ).join("\n");
+
+    let blob = new Blob([csv], {
+        type: "text/csv;charset=utf-8;"
+    });
+
+    let link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+    link.download = "Laporan-Barang-BPS.csv";
+
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+}
+
+// TAMPIL DATA AWAL
+tampilLaporan();
+
+</script>
+
+</body>
+</html>
