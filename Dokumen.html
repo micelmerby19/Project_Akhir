@@ -1,393 +1,78 @@
-
 <!DOCTYPE html>
 <html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dokumen - BPS</title>
-<link rel="stylesheet" href="style.css">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dokumen - BPS Inventory</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
-
-<!-- SIDEBAR -->
-<aside class="sidebar">
-
-    <div class="logo">
-        <span>◈</span> BPS
-        <small>Badan Pusat Statistik</small>
-    </div>
-
-    <nav class="menu">
-        <a href="index.html">🏠 Dashboard</a>
-        <a href="barang-masuk.html">📦 Barang Masuk</a>
-        <a href="dokumen.html" class="active">📄 Dokumen</a>
-        <a href="laporan.html">📊 Laporan</a>
-    </nav>
-
-    <div class="logout">
-        ↪ Keluar
-    </div>
-
-</aside>
-
-<!-- MAIN CONTENT -->
-<main class="main">
-
-    <!-- HEADER -->
-    <header class="header">
-
-        <input type="text"
-        class="search-header"
-        placeholder="🔍 Cari..."
-        id="globalSearch">
-
-        <div class="admin">
-            👤 Admin ⌄
-        </div>
-
-    </header>
-
-    <!-- JUDUL -->
-    <section class="title">
-
-        <h1>Dokumen & Laporan</h1>
-        <p>Lihat dan unduh dokumen barang masuk</p>
-
-    </section>
-
-    <!-- TAB -->
-    <div class="tabs">
-
-        <button class="tab active"
-        onclick="gantiTab('dokumen', this)">
-            Dokumen
-        </button>
-
-        <button class="tab"
-        onclick="gantiTab('laporan', this)">
-            Laporan
-        </button>
-
-    </div>
-
-    <!-- KONTEN -->
-    <section class="content-box">
-
-        <div class="toolbar">
-
-            <input type="text"
-            id="searchDokumen"
-            placeholder="🔍 Cari nama dokumen..."
-            oninput="tampilkanDokumen()">
-
-            <button class="btn" onclick="bukaModal()">
-                + Upload Dokumen
-            </button>
-
-        </div>
-
-        <!-- TABEL -->
-        <div class="table-container">
-
-            <table>
-
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>Nama Dokumen</th>
-                        <th>Tanggal</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
-
-                <tbody id="tabelDokumen">
-                </tbody>
-
-            </table>
-
-        </div>
-
-    </section>
-
-</main>
-
-<!-- MODAL UPLOAD -->
-<div class="modal" id="modal">
-
-    <div class="modal-content">
-
-        <h2>Upload Dokumen</h2>
-
-        <form id="formUpload">
-
-            <div class="form-group">
-
-                <label>Nama Dokumen</label>
-
-                <input type="text"
-                id="namaDokumen"
-                placeholder="Masukkan nama dokumen"
-                required>
-
+<body class="halaman-dokumen">
+    <div class="layout-wrapper">
+        <aside class="layout-sidebar">
+            <div class="layout-logo"><img src="images/logo.png" alt="BPS">
+                <div><b>BPS</b><small>Badan Pusat Statistik</small></div>
             </div>
-
-            <div class="form-group">
-
-                <label>Tanggal</label>
-
-                <input type="date"
-                id="tanggalDokumen"
-                required>
-
-            </div>
-
-            <div class="form-group">
-
-                <label>Pilih File Dokumen</label>
-
-                <div class="upload-area">
-
-                    📁<br><br>
-
-                    <input type="file"
-                    id="fileDokumen"
-                    accept=".pdf,.jpg,.jpeg,.png"
-                    required>
-
-                    <p>Format PDF / JPG / PNG</p>
-
+            <nav class="layout-menu">
+                <a href="dashboard.html" class="layout-menu-item"><i class="fa-solid fa-house"></i> Dashboard</a>
+                <a href="barang-masuk.html" class="layout-menu-item"><i class="fa-solid fa-cube"></i> Barang Masuk</a>
+                <a href="dokumen.html" class="layout-menu-item layout-menu-aktif"><i class="fa-solid fa-file-lines"></i>
+                    Dokumen</a>
+                <a href="laporan.html" class="layout-menu-item"><i class="fa-solid fa-chart-simple"></i> Laporan</a>
+            </nav>
+            <a href="login.html" class="layout-keluar"><i class="fa-solid fa-right-from-bracket"></i> Keluar</a>
+        </aside>
+        <main class="layout-isi">
+            <header class="layout-topbar">
+                <div class="layout-cari"><i class="fa-solid fa-magnifying-glass"></i><input type="text"
+                        placeholder="Cari data..."></div>
+                <div class="layout-kanan"><i class="fa-regular fa-bell layout-bel"></i>
+                    <div class="layout-admin"><i class="fa-solid fa-circle-user"></i> Admin <i
+                            class="fa-solid fa-chevron-down"></i></div>
                 </div>
-
+            </header>
+            <div class="layout-kepala">
+                <div class="layout-judul">
+                    <h1>Dokumen</h1>
+                    <p>Lihat dan unduh dokumen barang masuk</p>
+                </div>
             </div>
-
-            <div class="form-buttons">
-
-                <button type="button"
-                class="btn btn-cancel"
-                onclick="tutupModal()">
-                    Batal
-                </button>
-
-                <button type="submit" class="btn">
-                    Upload
-                </button>
-
+            <div class="dokumen-tabel-kotak">
+                <table class="layout-tabel">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Dokumen</th>
+                            <th>Tanggal</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>BPS-001.pdf</td>
+                            <td>01/12/2026</td>
+                            <td><i class="fa-solid fa-download dokumen-unduh"></i></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>BPS-002.pdf</td>
+                            <td>02/12/2026</td>
+                            <td><i class="fa-solid fa-download dokumen-unduh"></i></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>BPS-003.pdf</td>
+                            <td>03/12/2026</td>
+                            <td><i class="fa-solid fa-download dokumen-unduh"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
-
-        </form>
-
+        </main>
     </div>
-
-</div>
-
-<script>
-
-// DATA DOKUMEN
-let dokumen = [
-    {
-        nama: "BPS-001.pdf",
-        tanggal: "2026-12-01",
-        file: null
-    },
-    {
-        nama: "BPS-002.pdf",
-        tanggal: "2026-12-02",
-        file: null
-    },
-    {
-        nama: "BPS-003.pdf",
-        tanggal: "2026-12-03",
-        file: null
-    }
-];
-
-// DATA LAPORAN
-let laporan = [
-    {
-        nama: "Laporan-Barang-001.pdf",
-        tanggal: "2026-12-05",
-        file: null
-    },
-    {
-        nama: "Laporan-Barang-002.pdf",
-        tanggal: "2026-12-10",
-        file: null
-    }
-];
-
-let tabAktif = "dokumen";
-
-// FORMAT TANGGAL
-function formatTanggal(tanggal) {
-    let [tahun, bulan, hari] = tanggal.split("-");
-    return `${hari}/${bulan}/${tahun}`;
-}
-
-// MENAMPILKAN DATA
-function tampilkanDokumen() {
-
-    let tabel = document.getElementById("tabelDokumen");
-    let keyword = document.getElementById("searchDokumen")
-        .value.toLowerCase();
-
-    let data = tabAktif === "dokumen" ? dokumen : laporan;
-
-    let hasil = data.filter(item =>
-        item.nama.toLowerCase().includes(keyword)
-    );
-
-    tabel.innerHTML = "";
-
-    hasil.forEach((item) => {
-
-        let index = data.indexOf(item);
-
-        tabel.innerHTML += `
-            <tr>
-                <td>${index + 1}</td>
-
-                <td>
-                    <span class="file-icon">📄</span>
-                    ${item.nama}
-                </td>
-
-                <td>${formatTanggal(item.tanggal)}</td>
-
-                <td>
-                    <button class="download"
-                    onclick="downloadDokumen(${index})"
-                    title="Download">
-                        ⬇
-                    </button>
-                </td>
-            </tr>
-        `;
-    });
-
-    if(hasil.length === 0) {
-        tabel.innerHTML = `
-            <tr>
-                <td colspan="4" style="text-align:center;">
-                    Dokumen tidak ditemukan
-                </td>
-            </tr>
-        `;
-    }
-}
-
-// GANTI TAB
-function gantiTab(tab, tombol) {
-
-    tabAktif = tab;
-
-    document.querySelectorAll(".tab").forEach(item => {
-        item.classList.remove("active");
-    });
-
-    tombol.classList.add("active");
-
-    document.getElementById("searchDokumen").value = "";
-
-    if(tab === "dokumen") {
-        document.getElementById("searchDokumen").placeholder =
-        "🔍 Cari nama dokumen...";
-    } else {
-        document.getElementById("searchDokumen").placeholder =
-        "🔍 Cari nama laporan...";
-    }
-
-    tampilkanDokumen();
-}
-
-// BUKA MODAL
-function bukaModal() {
-    document.getElementById("formUpload").reset();
-    document.getElementById("modal").style.display = "flex";
-}
-
-// TUTUP MODAL
-function tutupModal() {
-    document.getElementById("modal").style.display = "none";
-}
-
-// UPLOAD DOKUMEN
-document.getElementById("formUpload").addEventListener("submit", function(e) {
-
-    e.preventDefault();
-
-    let nama = document.getElementById("namaDokumen").value.trim();
-    let tanggal = document.getElementById("tanggalDokumen").value;
-    let file = document.getElementById("fileDokumen").files[0];
-
-    if(!file) {
-        alert("Silakan pilih dokumen terlebih dahulu!");
-        return;
-    }
-
-    let format = file.name.split(".").pop().toLowerCase();
-
-    if(!["pdf", "jpg", "jpeg", "png"].includes(format)) {
-        alert("Format file tidak didukung!");
-        return;
-    }
-
-    let data = {
-        nama: nama,
-        tanggal: tanggal,
-        file: file
-    };
-
-    if(tabAktif === "dokumen") {
-        dokumen.push(data);
-    } else {
-        laporan.push(data);
-    }
-
-    tampilkanDokumen();
-    tutupModal();
-
-    alert("Dokumen berhasil ditambahkan!");
-});
-
-// DOWNLOAD DOKUMEN
-function downloadDokumen(index) {
-
-    let data = tabAktif === "dokumen" ? dokumen : laporan;
-
-    let item = data[index];
-
-    if(!item.file) {
-        alert("File contoh belum tersedia. Silakan upload file aslinya.");
-        return;
-    }
-
-    let url = URL.createObjectURL(item.file);
-
-    let link = document.createElement("a");
-    link.href = url;
-    link.download = item.file.name;
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    URL.revokeObjectURL(url);
-}
-
-// PENCARIAN HEADER
-document.getElementById("globalSearch").addEventListener("input", function() {
-
-    document.getElementById("searchDokumen").value = this.value;
-
-    tampilkanDokumen();
-});
-
-// TAMPILKAN DATA AWAL
-tampilkanDokumen();
-
-</script>
-
 </body>
+
 </html>

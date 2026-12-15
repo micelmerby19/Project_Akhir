@@ -1,199 +1,95 @@
-
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard BPS</title>
-<link rel="stylesheet" href="style.css">
-  
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard - BPS Inventory</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-
-        <div class="logo">
-            <span>◈</span> BPS
-            <small>Badan Pusat Statistik</small>
-        </div>
-
-        <nav class="menu">
-            <a href="#" class="active">🏠 Dashboard</a>
-            <a href="#">📦 Barang Masuk</a>
-            <a href="#">📄 Dokumen</a>
-            <a href="#">📊 Laporan</a>
-        </nav>
-
-        <div class="logout">
-            <a href="#" style="color:white;text-decoration:none;">
-                ↪ Keluar
-            </a>
-        </div>
-
-    </aside>
-
-    <!-- MAIN -->
-    <main class="main">
-
-        <!-- HEADER -->
-        <header class="header">
-            <input type="text" class="search"
-                placeholder="🔍 Cari...">
-
-            <div class="admin">
-                👤 Admin ⌄
+<body class="halaman-dashboard">
+    <div class="layout-wrapper">
+        <aside class="layout-sidebar">
+            <div class="layout-logo"><img src="images/logo.png" alt="BPS">
+                <div><b>BPS</b><small>Badan Pusat Statistik</small></div>
             </div>
-        </header>
-
-        <!-- JUDUL -->
-        <section class="welcome">
-            <h1>Dashboard</h1>
-            <p>Selamat datang di sistem BPS</p>
-        </section>
-
-        <!-- KARTU STATISTIK -->
-        <section class="cards">
-
-            <div class="card">
-                <div class="icon">📦</div>
-                <h2>120</h2>
-                <p>Total Barang</p>
+            <nav class="layout-menu">
+                <a href="dashboard.html" class="layout-menu-item layout-menu-aktif"><i class="fa-solid fa-house"></i>
+                    Dashboard</a>
+                <a href="barang-masuk.html" class="layout-menu-item"><i class="fa-solid fa-cube"></i> Barang Masuk</a>
+                <a href="dokumen.html" class="layout-menu-item"><i class="fa-solid fa-file-lines"></i> Dokumen</a>
+                <a href="laporan.html" class="layout-menu-item"><i class="fa-solid fa-chart-simple"></i> Laporan</a>
+            </nav>
+            <a href="login.html" class="layout-keluar"><i class="fa-solid fa-right-from-bracket"></i> Keluar</a>
+        </aside>
+        <main class="layout-isi">
+            <header class="layout-topbar">
+                <div class="layout-cari"><i class="fa-solid fa-magnifying-glass"></i><input type="text"
+                        placeholder="Cari data..."></div>
+                <div class="layout-kanan"><i class="fa-regular fa-bell layout-bel"></i>
+                    <div class="layout-admin"><i class="fa-solid fa-circle-user"></i> Admin <i
+                            class="fa-solid fa-chevron-down"></i></div>
+                </div>
+            </header>
+            <div class="layout-kepala">
+                <div class="layout-judul">
+                    <h1>Dashboard</h1>
+                    <p>Ringkasan data barang masuk</p>
+                </div>
             </div>
-
-            <div class="card">
-                <div class="icon">📄</div>
-                <h2>35</h2>
-                <p>Dokumen</p>
+            <div class="dash-kartu-baris">
+                <div class="layout-kartu dash-kartu">
+                    <div class="dash-ikon dash-ikon-biru"><i class="fa-solid fa-cube"></i></div>
+                    <div class="dash-angka">120</div>
+                    <div class="dash-label">Total Barang</div>
+                </div>
+                <div class="layout-kartu dash-kartu">
+                    <div class="dash-ikon dash-ikon-biru"><i class="fa-solid fa-file-lines"></i></div>
+                    <div class="dash-angka">35</div>
+                    <div class="dash-label">Dokumen</div>
+                </div>
+                <div class="layout-kartu dash-kartu">
+                    <div class="dash-ikon dash-ikon-hijau"><i class="fa-solid fa-circle-check"></i></div>
+                    <div class="dash-angka">110</div>
+                    <div class="dash-label">Barang Baik</div>
+                </div>
+                <div class="layout-kartu dash-kartu">
+                    <div class="dash-ikon dash-ikon-oranye"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div class="dash-angka">10</div>
+                    <div class="dash-label">Barang Rusak</div>
+                </div>
             </div>
-
-            <div class="card">
-                <div class="icon">✅</div>
-                <h2 class="green">110</h2>
-                <p>Barang Baik</p>
-            </div>
-
-            <div class="card">
-                <div class="icon">⚠️</div>
-                <h2 class="orange">10</h2>
-                <p>Barang Rusak</p>
-            </div>
-
-        </section>
-
-        <!-- GRAFIK -->
-        <section class="charts">
-
-            <!-- GRAFIK BARANG MASUK -->
-            <div class="chart-box">
-
-                <h3>Barang Masuk • 7 Hari Terakhir</h3>
-
-                <svg viewBox="0 0 550 250"
-                    xmlns="http://www.w3.org/2000/svg">
-
-                    <!-- Garis Grafik -->
-                    <g stroke="#e5eaf1" stroke-width="1">
-                        <line x1="45" y1="30" x2="530" y2="30"/>
-                        <line x1="45" y1="80" x2="530" y2="80"/>
-                        <line x1="45" y1="130" x2="530" y2="130"/>
-                        <line x1="45" y1="180" x2="530" y2="180"/>
-                        <line x1="45" y1="220" x2="530" y2="220"/>
-                    </g>
-
-                    <!-- Angka -->
-                    <g fill="#64748b" font-size="12">
-                        <text x="10" y="34">75</text>
-                        <text x="10" y="84">50</text>
-                        <text x="10" y="134">25</text>
-                        <text x="10" y="224">0</text>
-                    </g>
-
-                    <!-- Area Grafik -->
-                    <path d="
-                        M50 190
-                        L120 155
-                        L190 125
-                        L260 95
-                        L330 115
-                        L400 85
-                        L470 45
-                        L525 65
-                        L525 220
-                        L50 220 Z"
-                        fill="#dbeafe"
-                        opacity="0.8"/>
-
-                    <!-- Garis Grafik -->
-                    <polyline
-                        points="50,190 120,155 190,125 260,95 330,115 400,85 470,45 525,65"
-                        fill="none"
-                        stroke="#2167c5"
-                        stroke-width="3"
-                        stroke-linejoin="round"
-                        stroke-linecap="round"/>
-
-                    <!-- Titik -->
-                    <g fill="#2167c5">
-                        <circle cx="50" cy="190" r="5"/>
-                        <circle cx="120" cy="155" r="5"/>
-                        <circle cx="190" cy="125" r="5"/>
-                        <circle cx="260" cy="95" r="5"/>
-                        <circle cx="330" cy="115" r="5"/>
-                        <circle cx="400" cy="85" r="5"/>
-                        <circle cx="470" cy="45" r="5"/>
-                        <circle cx="525" cy="65" r="5"/>
-                    </g>
-
-                    <!-- Hari -->
-                    <g fill="#64748b" font-size="12"
-                        text-anchor="middle">
-                        <text x="50" y="242">Sen</text>
-                        <text x="120" y="242">Sel</text>
-                        <text x="190" y="242">Rab</text>
-                        <text x="260" y="242">Kam</text>
-                        <text x="330" y="242">Jum</text>
-                        <text x="400" y="242">Sab</text>
-                        <text x="490" y="242">Min</text>
-                    </g>
-
-                </svg>
-
-            </div>
-
-            <!-- KONDISI BARANG -->
-            <div class="chart-box">
-
-                <h3>Kondisi Barang</h3>
-
-                <div class="donut-area">
-
-                    <div class="donut">
-                        <div class="donut-inner">
-                            91%
+            <div class="dash-grafik-baris">
+                <div class="layout-kartu dash-grafik">
+                    <h3>Data Barang Masuk (7 Hari Terakhir)</h3>
+                    <svg class="dash-garis" viewBox="0 0 300 100" preserveAspectRatio="none">
+                        <g stroke="#e3e9f3">
+                            <line x1="0" y1="10" x2="300" y2="10" />
+                            <line x1="0" y1="45" x2="300" y2="45" />
+                            <line x1="0" y1="90" x2="300" y2="90" />
+                        </g>
+                        <polyline fill="none" stroke="#1257c9" stroke-width="2"
+                            points="10,75 55,65 100,55 145,47 190,52 235,35 280,45" />
+                    </svg>
+                    <div class="dash-hari">
+                        <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
+                    </div>
+                </div>
+                <div class="layout-kartu dash-grafik">
+                    <h3>Kondisi Barang</h3>
+                    <div class="dash-donat-isi">
+                        <div class="dash-donat"><span>91%</span></div>
+                        <div class="dash-legenda">
+                            <p><i class="dash-titik" style="background:#1257c9"></i> Baik</p>
+                            <p><i class="dash-titik" style="background:#f5a623"></i> Rusak</p>
                         </div>
                     </div>
-
-                    <div class="legend">
-                        <p>
-                            <span class="blue-dot">●</span>
-                            Baik 91%
-                        </p>
-
-                        <p>
-                            <span class="orange-dot">●</span>
-                            Rusak 9%
-                        </p>
-                    </div>
-
                 </div>
-
             </div>
-
-        </section>
-
-    </main>
-
+        </main>
+    </div>
 </body>
+
 </html>

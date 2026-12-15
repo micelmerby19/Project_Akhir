@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Barang Masuk - BPS Inventory</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="halaman-barang-masuk">
+    <div class="layout-wrapper">
+        <aside class="layout-sidebar">
+            <div class="layout-logo"><img src="images/logo.png" alt="BPS">
+                <div><b>BPS</b><small>Badan Pusat Statistik</small></div>
+            </div>
+            <nav class="layout-menu">
+                <a href="dashboard.html" class="layout-menu-item"><i class="fa-solid fa-house"></i> Dashboard</a>
+                <a href="barang-masuk.html" class="layout-menu-item layout-menu-aktif"><i class="fa-solid fa-cube"></i>
+                    Barang Masuk</a>
+                <a href="dokumen.html" class="layout-menu-item"><i class="fa-solid fa-file-lines"></i> Dokumen</a>
+                <a href="laporan.html" class="layout-menu-item"><i class="fa-solid fa-chart-simple"></i> Laporan</a>
+            </nav>
+            <a href="login.html" class="layout-keluar"><i class="fa-solid fa-right-from-bracket"></i> Keluar</a>
+        </aside>
+        <main class="layout-isi">
+            <header class="layout-topbar">
+                <div class="layout-cari"><i class="fa-solid fa-magnifying-glass"></i><input type="text"
+                        placeholder="Cari data..."></div>
+                <div class="layout-kanan"><i class="fa-regular fa-bell layout-bel"></i>
+                    <div class="layout-admin"><i class="fa-solid fa-circle-user"></i> Admin <i
+                            class="fa-solid fa-chevron-down"></i></div>
+                </div>
+            </header>
+            <div class="layout-kepala">
+                <div class="layout-judul">
+                    <h1>Barang Masuk</h1>
+                    <p>Data barang yang masuk ke BPS</p>
+                </div><a href="tambah-barang.html" class="layout-tombol"><i class="fa-solid fa-plus"></i> Tambah
+                    Barang</a>
+            </div>
+            <div class="barang-tabel-kotak">
+                <table class="layout-tabel">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Barang</th>
+                            <th>Nomor Dokumen</th>
+                            <th>Tanggal Masuk</th>
+                            <th>Jumlah</th>
+                            <th>Kondisi</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Komputer</td>
+                            <td>BPS-001</td>
+                            <td>01/12/2026</td>
+                            <td>10</td>
+                            <td><span class="layout-lencana layout-lencana-baik"><i
+                                        class="fa-solid fa-circle-check"></i> Baik</span></td>
+                            <td><i class="fa-solid fa-ellipsis-vertical barang-titik-tiga"></i></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Printer</td>
+                            <td>BPS-002</td>
+                            <td>02/12/2026</td>
+                            <td>5</td>
+                            <td><span class="layout-lencana layout-lencana-rusak"><i
+                                        class="fa-solid fa-triangle-exclamation"></i> Rusak</span></td>
+                            <td><i class="fa-solid fa-ellipsis-vertical barang-titik-tiga"></i></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Meja Kerja</td>
+                            <td>BPS-003</td>
+                            <td>03/12/2026</td>
+                            <td>8</td>
+                            <td><span class="layout-lencana layout-lencana-baik"><i
+                                        class="fa-solid fa-circle-check"></i> Baik</span></td>
+                            <td><i class="fa-solid fa-ellipsis-vertical barang-titik-tiga"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="barang-halaman"><button><i class="fa-solid fa-chevron-left"></i></button><button
+                    class="barang-halaman-aktif">1</button><button><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
