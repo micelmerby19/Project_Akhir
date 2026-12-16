@@ -18,9 +18,18 @@
             <nav class="layout-menu">
                 <a href="dashboard.html" class="layout-menu-item layout-menu-aktif"><i class="fa-solid fa-house"></i>
                     Dashboard</a>
+                <a href="data-inventaris.html" class="layout-menu-item"><i class="fa-solid fa-boxes-stacked"></i> Data
+                    Inventaris</a>
                 <a href="barang-masuk.html" class="layout-menu-item"><i class="fa-solid fa-cube"></i> Barang Masuk</a>
+                <a href="barang-keluar.html" class="layout-menu-item"><i class="fa-solid fa-truck-ramp-box"></i> Barang
+                    Keluar</a>
+                <a href="monitoring-kondisi.html" class="layout-menu-item"><i class="fa-solid fa-clipboard-check"></i>
+                    Monitoring Kondisi</a>
                 <a href="dokumen.html" class="layout-menu-item"><i class="fa-solid fa-file-lines"></i> Dokumen</a>
+                <a href="riwayat-transaksi.html" class="layout-menu-item"><i class="fa-solid fa-clock-rotate-left"></i>
+                    Riwayat Transaksi</a>
                 <a href="laporan.html" class="layout-menu-item"><i class="fa-solid fa-chart-simple"></i> Laporan</a>
+                <a href="pengguna.html" class="layout-menu-item"><i class="fa-solid fa-users"></i> Pengguna</a>
             </nav>
             <a href="login.html" class="layout-keluar"><i class="fa-solid fa-right-from-bracket"></i> Keluar</a>
         </aside>
@@ -36,19 +45,25 @@
             <div class="layout-kepala">
                 <div class="layout-judul">
                     <h1>Dashboard</h1>
-                    <p>Ringkasan data barang masuk</p>
+                    <p>Ringkasan kondisi inventaris BPS</p>
                 </div>
+                <div class="layout-alat"></div>
             </div>
             <div class="dash-kartu-baris">
                 <div class="layout-kartu dash-kartu">
-                    <div class="dash-ikon dash-ikon-biru"><i class="fa-solid fa-cube"></i></div>
+                    <div class="dash-ikon dash-ikon-biru"><i class="fa-solid fa-boxes-stacked"></i></div>
                     <div class="dash-angka">120</div>
                     <div class="dash-label">Total Barang</div>
                 </div>
                 <div class="layout-kartu dash-kartu">
-                    <div class="dash-ikon dash-ikon-biru"><i class="fa-solid fa-file-lines"></i></div>
+                    <div class="dash-ikon dash-ikon-biru"><i class="fa-solid fa-cube"></i></div>
                     <div class="dash-angka">35</div>
-                    <div class="dash-label">Dokumen</div>
+                    <div class="dash-label">Barang Masuk</div>
+                </div>
+                <div class="layout-kartu dash-kartu">
+                    <div class="dash-ikon dash-ikon-biru"><i class="fa-solid fa-truck-ramp-box"></i></div>
+                    <div class="dash-angka">15</div>
+                    <div class="dash-label">Barang Keluar</div>
                 </div>
                 <div class="layout-kartu dash-kartu">
                     <div class="dash-ikon dash-ikon-hijau"><i class="fa-solid fa-circle-check"></i></div>
@@ -63,19 +78,30 @@
             </div>
             <div class="dash-grafik-baris">
                 <div class="layout-kartu dash-grafik">
-                    <h3>Data Barang Masuk (7 Hari Terakhir)</h3>
-                    <svg class="dash-garis" viewBox="0 0 300 100" preserveAspectRatio="none">
-                        <g stroke="#e3e9f3">
-                            <line x1="0" y1="10" x2="300" y2="10" />
-                            <line x1="0" y1="45" x2="300" y2="45" />
-                            <line x1="0" y1="90" x2="300" y2="90" />
-                        </g>
-                        <polyline fill="none" stroke="#1257c9" stroke-width="2"
-                            points="10,75 55,65 100,55 145,47 190,52 235,35 280,45" />
+                    <h3>Aktivitas Barang Masuk (7 Hari Terakhir)</h3>
+                    <svg class="dash-garis" viewBox="0 0 700 165">
+                        <line x1="40" y1="20" x2="690" y2="20" class="dash-garis-bantu" /><text x="30" y="23"
+                            text-anchor="end" class="dash-garis-teks">100</text>
+                        <line x1="40" y1="70" x2="690" y2="70" class="dash-garis-bantu" /><text x="30" y="73"
+                            text-anchor="end" class="dash-garis-teks">50</text>
+                        <line x1="40" y1="120" x2="690" y2="120" class="dash-garis-bantu" /><text x="30" y="123"
+                            text-anchor="end" class="dash-garis-teks">0</text>
+                        <polyline class="dash-garis-data" points="50,106 150,96 250,86 350,74 450,80 550,58 650,68" />
+                        <circle cx="50" cy="106" r="3.5" class="dash-garis-titik" />
+                        <circle cx="150" cy="96" r="3.5" class="dash-garis-titik" />
+                        <circle cx="250" cy="86" r="3.5" class="dash-garis-titik" />
+                        <circle cx="350" cy="74" r="3.5" class="dash-garis-titik" />
+                        <circle cx="450" cy="80" r="3.5" class="dash-garis-titik" />
+                        <circle cx="550" cy="58" r="3.5" class="dash-garis-titik" />
+                        <circle cx="650" cy="68" r="3.5" class="dash-garis-titik" />
+                        <text x="50" y="150" text-anchor="middle" class="dash-garis-teks">Sen</text>
+                        <text x="150" y="150" text-anchor="middle" class="dash-garis-teks">Sel</text>
+                        <text x="250" y="150" text-anchor="middle" class="dash-garis-teks">Rab</text>
+                        <text x="350" y="150" text-anchor="middle" class="dash-garis-teks">Kam</text>
+                        <text x="450" y="150" text-anchor="middle" class="dash-garis-teks">Jum</text>
+                        <text x="550" y="150" text-anchor="middle" class="dash-garis-teks">Sab</text>
+                        <text x="650" y="150" text-anchor="middle" class="dash-garis-teks">Min</text>
                     </svg>
-                    <div class="dash-hari">
-                        <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
-                    </div>
                 </div>
                 <div class="layout-kartu dash-grafik">
                     <h3>Kondisi Barang</h3>

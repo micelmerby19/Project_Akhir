@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Data Inventaris - BPS Inventory</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="halaman-data-inventaris">
+    <div class="layout-wrapper">
+        <aside class="layout-sidebar">
+            <div class="layout-logo"><img src="images/logo.png" alt="BPS">
+                <div><b>BPS</b><small>Badan Pusat Statistik</small></div>
+            </div>
+            <nav class="layout-menu">
+                <a href="dashboard.html" class="layout-menu-item"><i class="fa-solid fa-house"></i> Dashboard</a>
+                <a href="data-inventaris.html" class="layout-menu-item layout-menu-aktif"><i
+                        class="fa-solid fa-boxes-stacked"></i> Data Inventaris</a>
+                <a href="barang-masuk.html" class="layout-menu-item"><i class="fa-solid fa-cube"></i> Barang Masuk</a>
+                <a href="barang-keluar.html" class="layout-menu-item"><i class="fa-solid fa-truck-ramp-box"></i> Barang
+                    Keluar</a>
+                <a href="monitoring-kondisi.html" class="layout-menu-item"><i class="fa-solid fa-clipboard-check"></i>
+                    Monitoring Kondisi</a>
+                <a href="dokumen.html" class="layout-menu-item"><i class="fa-solid fa-file-lines"></i> Dokumen</a>
+                <a href="riwayat-transaksi.html" class="layout-menu-item"><i class="fa-solid fa-clock-rotate-left"></i>
+                    Riwayat Transaksi</a>
+                <a href="laporan.html" class="layout-menu-item"><i class="fa-solid fa-chart-simple"></i> Laporan</a>
+                <a href="pengguna.html" class="layout-menu-item"><i class="fa-solid fa-users"></i> Pengguna</a>
+            </nav>
+            <a href="login.html" class="layout-keluar"><i class="fa-solid fa-right-from-bracket"></i> Keluar</a>
+        </aside>
+        <main class="layout-isi">
+            <header class="layout-topbar">
+                <div class="layout-cari"><i class="fa-solid fa-magnifying-glass"></i><input type="text"
+                        placeholder="Cari data..."></div>
+                <div class="layout-kanan"><i class="fa-regular fa-bell layout-bel"></i>
+                    <div class="layout-admin"><i class="fa-solid fa-circle-user"></i> Admin <i
+                            class="fa-solid fa-chevron-down"></i></div>
+                </div>
+            </header>
+            <div class="layout-kepala">
+                <div class="layout-judul">
+                    <h1>Data Inventaris</h1>
+                    <p>Kelola seluruh data barang di kantor BPS</p>
+                </div>
+                <div class="layout-alat"><a href="tambah-inventaris.html" class="layout-tombol"><i
+                            class="fa-solid fa-plus"></i> Tambah Data</a></div>
+            </div>
+            <div class="inventaris-filter"><input type="text" placeholder="Cari berdasarkan nama atau kode..."><select>
+                    <option>Semua Kategori</option>
+                    <option>Aset</option>
+                    <option>Barang Habis Pakai</option>
+                </select><button class="layout-tombol"><i class="fa-solid fa-magnifying-glass"></i> Cari</button></div>
+            <div class="inventaris-tabel-kotak layout-kotak">
+                <table class="layout-tabel">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Kode</th>
+                            <th>Nama Barang</th>
+                            <th>Kategori</th>
+                            <th>Jumlah</th>
+                            <th>Lokasi</th>
+                            <th>Kondisi</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>INV-001</td>
+                            <td>Komputer</td>
+                            <td>Aset</td>
+                            <td>10</td>
+                            <td>Ruang Statistik</td>
+                            <td><span class="layout-lencana layout-lencana-baik">Baik</span></td>
+                            <td>
+                                <div class="layout-aksi"><a href="detail-inventaris.html"><i
+                                            class="fa-solid fa-eye"></i></a><a href="edit-inventaris.html"><i
+                                            class="fa-solid fa-pen"></i></a><a href="#" class="layout-hapus"
+                                        onclick="return confirm('Hapus data ini?')"><i
+                                            class="fa-solid fa-trash"></i></a></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>INV-002</td>
+                            <td>Printer</td>
+                            <td>Aset</td>
+                            <td>5</td>
+                            <td>Ruang Umum</td>
+                            <td><span class="layout-lencana layout-lencana-ringan">Rusak ringan</span></td>
+                            <td>
+                                <div class="layout-aksi"><a href="detail-inventaris.html"><i
+                                            class="fa-solid fa-eye"></i></a><a href="edit-inventaris.html"><i
+                                            class="fa-solid fa-pen"></i></a><a href="#" class="layout-hapus"
+                                        onclick="return confirm('Hapus data ini?')"><i
+                                            class="fa-solid fa-trash"></i></a></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>INV-003</td>
+                            <td>Meja Kerja</td>
+                            <td>Aset</td>
+                            <td>8</td>
+                            <td>Ruang Sosial</td>
+                            <td><span class="layout-lencana layout-lencana-baik">Baik</span></td>
+                            <td>
+                                <div class="layout-aksi"><a href="detail-inventaris.html"><i
+                                            class="fa-solid fa-eye"></i></a><a href="edit-inventaris.html"><i
+                                            class="fa-solid fa-pen"></i></a><a href="#" class="layout-hapus"
+                                        onclick="return confirm('Hapus data ini?')"><i
+                                            class="fa-solid fa-trash"></i></a></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>INV-004</td>
+                            <td>Kertas A4 (rim)</td>
+                            <td>Barang Habis Pakai</td>
+                            <td>40</td>
+                            <td>Gudang</td>
+                            <td><span class="layout-lencana layout-lencana-baik">Baik</span></td>
+                            <td>
+                                <div class="layout-aksi"><a href="detail-inventaris.html"><i
+                                            class="fa-solid fa-eye"></i></a><a href="edit-inventaris.html"><i
+                                            class="fa-solid fa-pen"></i></a><a href="#" class="layout-hapus"
+                                        onclick="return confirm('Hapus data ini?')"><i
+                                            class="fa-solid fa-trash"></i></a></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>INV-005</td>
+                            <td>Tinta Printer</td>
+                            <td>Barang Habis Pakai</td>
+                            <td>12</td>
+                            <td>Gudang</td>
+                            <td><span class="layout-lencana layout-lencana-baik">Baik</span></td>
+                            <td>
+                                <div class="layout-aksi"><a href="detail-inventaris.html"><i
+                                            class="fa-solid fa-eye"></i></a><a href="edit-inventaris.html"><i
+                                            class="fa-solid fa-pen"></i></a><a href="#" class="layout-hapus"
+                                        onclick="return confirm('Hapus data ini?')"><i
+                                            class="fa-solid fa-trash"></i></a></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
