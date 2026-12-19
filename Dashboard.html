@@ -2,94 +2,108 @@
 <html lang="id">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dashboard - BPS Inventory</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - BPS Inventory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body class="halaman-dashboard">
-    <div class="layout-wrapper">
-        <aside class="layout-sidebar">
-            <div class="layout-logo"><img src="images/logo.png" alt="BPS">
-                <div><b>BPS</b><small>Badan Pusat Statistik</small></div>
+<body class="page-dashboard">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo"><img src="images/logo-bps.png" class="logo-ikon" alt="Logo BPS">
+        <div class="logo-teks"><strong>BPS</strong><small>Badan Pusat Statistik</small></div>
+      </div>
+      <ul class="menu">
+        <li><a href="dashboard.html" class="aktif"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+        <li><a href="barang-masuk.html" class=""><i class="fa-solid fa-cube"></i> Barang Masuk</a></li>
+        <li><a href="dokumen.html" class=""><i class="fa-solid fa-file-lines"></i> Dokumen</a></li>
+        <li><a href="laporan.html" class=""><i class="fa-solid fa-chart-simple"></i> Laporan</a></li>
+      </ul>
+      <a href="login.html" class="menu-keluar"><i class="fa-solid fa-right-from-bracket"></i> Keluar</a>
+    </aside>
+    <main class="isi">
+      <div class="topbar">
+        <div class="cari"><i class="fa-solid fa-magnifying-glass"></i><input type="text" placeholder="Cari data...">
+        </div>
+        <div class="topbar-kanan">
+          <span class="notif"><i class="fa-regular fa-bell"></i></span>
+          <div class="admin"><span class="avatar"><i class="fa-solid fa-user"></i></span> Admin <i
+              class="fa-solid fa-chevron-down"></i></div>
+        </div>
+      </div>
+      <div class="judul-halaman">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Ringkasan data barang masuk</p>
+        </div>
+      </div>
+
+      <div class="kartu-angka">
+        <div class="kartu angka">
+          <div class="ikon ikon-biru"><i class="fa-solid fa-cube"></i></div><strong>120</strong><span>Total
+            Barang</span>
+        </div>
+        <div class="kartu angka">
+          <div class="ikon ikon-biru"><i class="fa-solid fa-file-lines"></i></div>
+          <strong>35</strong><span>Dokumen</span>
+        </div>
+        <div class="kartu angka">
+          <div class="ikon ikon-hijau"><i class="fa-solid fa-circle-check"></i></div><strong>110</strong><span>Barang
+            Baik</span>
+        </div>
+        <div class="kartu angka">
+          <div class="ikon ikon-oranye"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <strong>10</strong><span>Barang Rusak</span>
+        </div>
+      </div>
+
+      <div class="grafik-baris">
+        <div class="kartu grafik-garis">
+          <h3>Data Barang Masuk (7 Hari Terakhir)</h3>
+          <!-- Grafik garis sederhana. Ubah angka di "points" untuk mengganti data. -->
+          <svg viewBox="0 0 420 190">
+            <g stroke="#e3eaf6">
+              <line x1="40" y1="20" x2="410" y2="20" />
+              <line x1="40" y1="70" x2="410" y2="70" />
+              <line x1="40" y1="120" x2="410" y2="120" />
+              <line x1="40" y1="160" x2="410" y2="160" />
+            </g>
+            <g font-size="10" fill="#5b6b86"><text x="10" y="24">100</text><text x="10" y="74">50</text><text x="10"
+                y="124">25</text><text x="18" y="164">0</text></g>
+            <polyline fill="none" stroke="#1457c7" stroke-width="2"
+              points="55,140 105,125 160,105 215,95 270,105 325,80 380,92" />
+            <g fill="#1457c7">
+              <circle cx="55" cy="140" r="3" />
+              <circle cx="105" cy="125" r="3" />
+              <circle cx="160" cy="105" r="3" />
+              <circle cx="215" cy="95" r="3" />
+              <circle cx="270" cy="105" r="3" />
+              <circle cx="325" cy="80" r="3" />
+              <circle cx="380" cy="92" r="3" />
+            </g>
+            <g font-size="10" fill="#5b6b86"><text x="45" y="182">Sen</text><text x="95" y="182">Sel</text><text x="150"
+                y="182">Rab</text><text x="205" y="182">Kam</text><text x="260" y="182">Jum</text><text x="315"
+                y="182">Sab</text><text x="368" y="182">Min</text></g>
+          </svg>
+        </div>
+        <div class="kartu">
+          <h3>Kondisi Barang</h3>
+          <div class="donat-isi">
+            <div class="donat"><span>91%</span></div>
+            <div class="legenda">
+              <p><span class="titik" style="background:#1457c7"></span> Baik</p>
+              <p><span class="titik" style="background:#f39c12"></span> Rusak</p>
             </div>
-            <nav class="layout-menu">
-                <a href="dashboard.html" class="layout-menu-item layout-menu-aktif"><i class="fa-solid fa-house"></i>
-                    Dashboard</a>
-                <a href="barang-masuk.html" class="layout-menu-item"><i class="fa-solid fa-cube"></i> Barang Masuk</a>
-                <a href="dokumen.html" class="layout-menu-item"><i class="fa-solid fa-file-lines"></i> Dokumen</a>
-                <a href="laporan.html" class="layout-menu-item"><i class="fa-solid fa-chart-simple"></i> Laporan</a>
-            </nav>
-            <a href="login.html" class="layout-keluar"><i class="fa-solid fa-right-from-bracket"></i> Keluar</a>
-        </aside>
-        <main class="layout-isi">
-            <header class="layout-topbar">
-                <div class="layout-cari"><i class="fa-solid fa-magnifying-glass"></i><input type="text"
-                        placeholder="Cari data..."></div>
-                <div class="layout-kanan"><i class="fa-regular fa-bell layout-bel"></i>
-                    <div class="layout-admin"><i class="fa-solid fa-circle-user"></i> Admin <i
-                            class="fa-solid fa-chevron-down"></i></div>
-                </div>
-            </header>
-            <div class="layout-kepala">
-                <div class="layout-judul">
-                    <h1>Dashboard</h1>
-                    <p>Ringkasan data barang masuk</p>
-                </div>
-            </div>
-            <div class="dash-kartu-baris">
-                <div class="layout-kartu dash-kartu">
-                    <div class="dash-ikon dash-ikon-biru"><i class="fa-solid fa-cube"></i></div>
-                    <div class="dash-angka">120</div>
-                    <div class="dash-label">Total Barang</div>
-                </div>
-                <div class="layout-kartu dash-kartu">
-                    <div class="dash-ikon dash-ikon-biru"><i class="fa-solid fa-file-lines"></i></div>
-                    <div class="dash-angka">35</div>
-                    <div class="dash-label">Dokumen</div>
-                </div>
-                <div class="layout-kartu dash-kartu">
-                    <div class="dash-ikon dash-ikon-hijau"><i class="fa-solid fa-circle-check"></i></div>
-                    <div class="dash-angka">110</div>
-                    <div class="dash-label">Barang Baik</div>
-                </div>
-                <div class="layout-kartu dash-kartu">
-                    <div class="dash-ikon dash-ikon-oranye"><i class="fa-solid fa-triangle-exclamation"></i></div>
-                    <div class="dash-angka">10</div>
-                    <div class="dash-label">Barang Rusak</div>
-                </div>
-            </div>
-            <div class="dash-grafik-baris">
-                <div class="layout-kartu dash-grafik">
-                    <h3>Data Barang Masuk (7 Hari Terakhir)</h3>
-                    <svg class="dash-garis" viewBox="0 0 300 100" preserveAspectRatio="none">
-                        <g stroke="#e3e9f3">
-                            <line x1="0" y1="10" x2="300" y2="10" />
-                            <line x1="0" y1="45" x2="300" y2="45" />
-                            <line x1="0" y1="90" x2="300" y2="90" />
-                        </g>
-                        <polyline fill="none" stroke="#1257c9" stroke-width="2"
-                            points="10,75 55,65 100,55 145,47 190,52 235,35 280,45" />
-                    </svg>
-                    <div class="dash-hari">
-                        <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
-                    </div>
-                </div>
-                <div class="layout-kartu dash-grafik">
-                    <h3>Kondisi Barang</h3>
-                    <div class="dash-donat-isi">
-                        <div class="dash-donat"><span>91%</span></div>
-                        <div class="dash-legenda">
-                            <p><i class="dash-titik" style="background:#1257c9"></i> Baik</p>
-                            <p><i class="dash-titik" style="background:#f5a623"></i> Rusak</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </main>
-    </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="js/script.js"></script>
 </body>
 
 </html>

@@ -2,71 +2,77 @@
 <html lang="id">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tambah Barang - BPS Inventory</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah Barang - BPS Inventory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body class="halaman-barang-masuk">
-    <div class="layout-wrapper">
-        <aside class="layout-sidebar">
-            <div class="layout-logo"><img src="images/logo.png" alt="BPS">
-                <div><b>BPS</b><small>Badan Pusat Statistik</small></div>
+<body class="page-tambah">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo"><img src="images/logo-bps.png" class="logo-ikon" alt="Logo BPS">
+        <div class="logo-teks"><strong>BPS</strong><small>Badan Pusat Statistik</small></div>
+      </div>
+      <ul class="menu">
+        <li><a href="dashboard.html" class=""><i class="fa-solid fa-house"></i> Dashboard</a></li>
+        <li><a href="barang-masuk.html" class="aktif"><i class="fa-solid fa-cube"></i> Barang Masuk</a></li>
+        <li><a href="dokumen.html" class=""><i class="fa-solid fa-file-lines"></i> Dokumen</a></li>
+        <li><a href="laporan.html" class=""><i class="fa-solid fa-chart-simple"></i> Laporan</a></li>
+      </ul>
+      <a href="login.html" class="menu-keluar"><i class="fa-solid fa-right-from-bracket"></i> Keluar</a>
+    </aside>
+    <main class="isi">
+      <div class="topbar">
+        <div class="cari"><i class="fa-solid fa-magnifying-glass"></i><input type="text" placeholder="Cari data...">
+        </div>
+        <div class="topbar-kanan">
+          <span class="notif"><i class="fa-regular fa-bell"></i></span>
+          <div class="admin"><span class="avatar"><i class="fa-solid fa-user"></i></span> Admin <i
+              class="fa-solid fa-chevron-down"></i></div>
+        </div>
+      </div>
+      <div class="judul-halaman">
+        <div>
+          <h1>Tambah Barang</h1>
+          <p>Input data barang masuk</p>
+        </div>
+      </div>
+      <form class="kartu" id="formTambah">
+        <div class="form-grid">
+          <div class="form-grup"><label for="nama">Nama Barang</label><input type="text" id="nama"
+              placeholder="Masukkan nama barang" required></div>
+          <div class="form-grup"><label for="jumlah">Jumlah Barang</label><input type="number" id="jumlah"
+              placeholder="Masukkan jumlah" min="1" required></div>
+          <div class="form-grup"><label for="nomor">Nomor Dokumen</label><input type="text" id="nomor"
+              placeholder="Masukkan nomor dokumen" required></div>
+          <div class="form-grup"><label for="kondisi">Kondisi Barang</label>
+            <select id="kondisi" required>
+              <option value="">Pilih kondisi</option>
+              <option>Baik</option>
+              <option>Rusak</option>
+            </select>
+          </div>
+          <div class="form-grup"><label for="tanggal">Tanggal Masuk</label><input type="date" id="tanggal" required>
+          </div>
+          <div class="form-grup"><label>Upload Dokumen</label>
+            <div class="upload-box" id="kotakUpload"><i class="fa-solid fa-cloud-arrow-up"></i>
+              <span id="namaFile">Klik untuk upload</span><small>PDF / JPG / PNG</small>
             </div>
-            <nav class="layout-menu">
-                <a href="dashboard.html" class="layout-menu-item"><i class="fa-solid fa-house"></i> Dashboard</a>
-                <a href="barang-masuk.html" class="layout-menu-item layout-menu-aktif"><i class="fa-solid fa-cube"></i>
-                    Barang Masuk</a>
-                <a href="dokumen.html" class="layout-menu-item"><i class="fa-solid fa-file-lines"></i> Dokumen</a>
-                <a href="laporan.html" class="layout-menu-item"><i class="fa-solid fa-chart-simple"></i> Laporan</a>
-            </nav>
-            <a href="login.html" class="layout-keluar"><i class="fa-solid fa-right-from-bracket"></i> Keluar</a>
-        </aside>
-        <main class="layout-isi">
-            <header class="layout-topbar">
-                <div class="layout-cari"><i class="fa-solid fa-magnifying-glass"></i><input type="text"
-                        placeholder="Cari data..."></div>
-                <div class="layout-kanan"><i class="fa-regular fa-bell layout-bel"></i>
-                    <div class="layout-admin"><i class="fa-solid fa-circle-user"></i> Admin <i
-                            class="fa-solid fa-chevron-down"></i></div>
-                </div>
-            </header>
-            <div class="layout-kepala">
-                <div class="layout-judul">
-                    <h1>Tambah Barang</h1>
-                    <p>Input data barang masuk</p>
-                </div>
-            </div>
-            <form class="layout-kartu">
-                <div class="tambah-form">
-                    <div>
-                        <div class="tambah-grup"><label>Nama Barang</label><input type="text"
-                                placeholder="Masukkan nama barang"></div>
-                        <div class="tambah-grup"><label>Nomor Dokumen</label><input type="text"
-                                placeholder="Masukkan nomor dokumen"></div>
-                        <div class="tambah-grup"><label>Tanggal Masuk</label><input type="date"></div>
-                    </div>
-                    <div>
-                        <div class="tambah-grup"><label>Jumlah Barang</label><input type="number"
-                                placeholder="Masukkan jumlah"></div>
-                        <div class="tambah-grup"><label>Kondisi Barang</label><select>
-                                <option>Pilih kondisi</option>
-                                <option>Baik</option>
-                                <option>Rusak</option>
-                            </select></div>
-                        <div class="tambah-grup"><label>Upload Dokumen</label>
-                            <div class="tambah-upload"><i class="fa-solid fa-cloud-arrow-up"></i>Klik untuk
-                                upload<small>PDF / JPG / PNG</small></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="tambah-aksi"><a href="barang-masuk.html" class="tambah-batal">Batal</a><button type="submit"
-                        class="tambah-simpan"><i class="fa-solid fa-floppy-disk"></i> Simpan</button></div>
-            </form>
-        </main>
-    </div>
+            <input type="file" id="inputFile" accept=".pdf,.jpg,.jpeg,.png" hidden>
+          </div>
+          <div class="form-tombol">
+            <a href="barang-masuk.html" class="tombol tombol-abu">Batal</a>
+            <button type="submit" class="tombol"><i class="fa-solid fa-floppy-disk"></i> Simpan</button>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+  <script src="js/script.js"></script>
 </body>
 
 </html>
